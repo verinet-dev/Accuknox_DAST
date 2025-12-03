@@ -1,0 +1,23 @@
+name: AccuKnox DAST Scan Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@main
+
+      - name: Accuknox DAST
+        uses: accuknox/dast-scan-action@v1.0.0
+        with:
+          accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
+          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
+          tenant_id: ${{ secrets.ACCUKNOX_TENANT_ID }}
+          label: ${{ secrets.ACCUKNOX_LABEL }}
+          target_url: "https://verinet.ci"
+          scan_type: "full-scan"
